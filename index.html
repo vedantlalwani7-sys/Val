@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Will You Be My Valentine?</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.6.0/dist/confetti.browser.min.js"></script>
+    <style>
+        body { background-color: #fce4ec; transition: background-color 0.8s; overflow: hidden; }
+        .pink-btn { background-color: #ff4d6d; color: white; transition: all 0.3s ease; }
+        #noBtn { position: absolute; transition: all 0.2s ease; z-index: 50; }
+        .floating { animation: floating 3s ease-in-out infinite; }
+        @keyframes floating { 0%, 100% { transform: translateY(0px); } 50% { transform: translateY(-10px); } }
+    </style>
+</head>
+<body class="flex items-center justify-center h-screen">
+
+    <audio id="valentineMusic" preload="auto">
+        <source src="https://www.soundhelix.com/examples/mp3/SoundHelix-Song-1.mp3" type="audio/mpeg">
+    </audio>
+
+    <div id="main-card" class="bg-white p-10 rounded-3xl shadow-2xl text-center max-w-sm w-full mx-4 relative z-10 floating">
+        <div class="mb-6 flex justify-center">
+            <img src="https://media.giphy.com/media/v1.Y2lkPTc5MGI3NjExOHIwd3Z0Mmx0ZHZ0ZHZ0ZHZ0ZHZ0ZHZ0ZHZ0ZHZ0ZHZ0ZHZ0ZHZ0JmFjdGlvbj1jbGljayZlcD12MV9pbnRlcm5hbF9naWZfYnlfaWQmY3Q9cw/v4aDRvI-V0B5eAAsV2/giphy.gif" class="w-32 h-32 object-contain">
+        </div>
+        <h1 class="text-2xl font-bold text-gray-800 mb-8">Nirali, will you be my valentine?</h1>
+        <div class="flex items-center justify-center gap-6 min-h-[60px]">
+            <button id="yesBtn" class="pink-btn font-bold py-3 px-10 rounded-full text-xl shadow-lg hover:scale-110">Yes</button>
+            <button id="noBtn" class="bg-gray-200 text-gray-600 font-bold py-2 px-6 rounded-full text-sm shadow-md">No</button>
+        </div>
+    </div>
+
+    <script>
+        const noBtn = document.getElementById('noBtn');
+        const yesBtn = document.getElementById('yesBtn');
+        const mainCard = document.getElementById('main-card');
+        const music = document.getElementById('valentineMusic');
+
+        // REPEL LOGIC
+        noBtn.addEventListener('mouseover', () => {
+            const x = Math.random() * (window.innerWidth - noBtn.offsetWidth);
+            const y = Math.random() * (window.innerHeight - noBtn.offsetHeight);
+            noBtn.style.left = `${x}px`;
+            noBtn.style.top = `${y}px`;
+        });
+
+        // YES CLICK LOGIC
+        yesBtn.addEventListener('click', () => {
+            music.play();
+            confetti({ particleCount: 150, spread: 70, origin: { y: 0.6 } });
+            
+            mainCard.classList.remove('floating');
+            mainCard.innerHTML = `
+                <div class="flex justify-center mb-6">
+                    <img src="https://media.giphy.com/media/v1.Y2lkPTc5MGI3NjExOHIwd3Z0Mmx0ZHZ0ZHZ0ZHZ0ZHZ0ZHZ0ZHZ0ZHZ0ZHZ0ZHZ0ZHZ0JmFjdGlvbj1jbGljayZlcD12MV9pbnRlcm5hbF9naWZfYnlfaWQmY3Q9cw/26vUxO6S65WPSz8K4/giphy.gif" class="w-48 h-48 rounded-lg">
+                </div>
+                <h1 class="text-4xl font-black text-[#ff4d6d] mb-4">YAY! 🎉</h1>
+                <p class="text-gray-600 font-medium">I knew you'd say yes! ❤️</p>
+                <p class="text-xs text-pink-400 mt-4">♫ feelslikeimfallinginlove - Coldplay</p>
+            `;
+            noBtn.style.display = 'none';
+            document.body.style.backgroundColor = "#ffc1cc";
+        });
+    </script>
+</body>
+</html>
